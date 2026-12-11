@@ -1,0 +1,122 @@
+{
+  "name": "winter-night",
+  "productName": "Winter Night",
+  "version": "1.0.0",
+  "description": "Snow falls on your desktop, settles on windows, and you can build a snowman",
+  "homepage": "https://github.com/Veyro-Studios-World/Snow-Falling",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Veyro-Studios-World/Snow-Falling.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Veyro-Studios-World/Snow-Falling/issues"
+  },
+  "author": {
+    "name": "Veyro-Studios",
+    "url": "https://github.com/Veyro-Studios-World"
+  },
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "main": "dist/electron/main.js",
+  "os": [
+    "linux",
+    "win32"
+  ],
+  "scripts": {
+    "snow": "bun scripts/desktop.ts",
+    "snow:play": "bun scripts/desktop.ts --play",
+    "snow:clear": "bun scripts/desktop.ts --clear",
+    "snow:toggle": "bun scripts/desktop.ts --toggle",
+    "snow:stop": "bun scripts/desktop.ts --quit",
+    "snow:gnome": "bun scripts/gnome-extension.ts",
+    "dev": "bun --hot ./index.ts",
+    "start": "bun ./index.ts",
+    "typecheck": "bun check",
+    "test": "bun test",
+    "build": "bun scripts/build-desktop.ts",
+    "dist:rpm": "bun scripts/build-desktop.ts && electron-builder --linux rpm",
+    "dist:win": "bun scripts/build-desktop.ts && electron-builder --win portable",
+    "dist:win-setup": "bun scripts/build-desktop.ts && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "simplex-noise": "^4.0.3"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "build": {
+    "appId": "app.winternight.snow",
+    "productName": "Winter Night",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/icon.png",
+      "assets/tray.png",
+      "package.json"
+    ],
+    "icon": "assets/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Winter Night",
+      "artifactName": "WinterNight-Setup-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "maintainer": "Winter Night",
+      "synopsis": "Snow on your desktop",
+      "executableName": "winter-night",
+      "executableArgs": [
+        "--ozone-platform=x11"
+      ],
+      "desktop": {
+        "entry": {
+          "Name": "Winter Night",
+          "Comment": "Snow falls on your desktop"
+        }
+      },
+      "extraResources": [
+        {
+          "from": "assets/gnome-extension",
+          "to": "gnome-extension"
+        }
+      ]
+    },
+    "rpm": {
+      "artifactName": "winter-night-${version}.${arch}.${ext}",
+      "afterInstall": "build/rpm-after-install.sh",
+      "afterRemove": "build/rpm-after-remove.sh"
+    },
+    "portable": {
+      "artifactName": "WinterNight-${version}-portable.${ext}"
+    }
+  }
+}

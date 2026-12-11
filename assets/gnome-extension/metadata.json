@@ -1,0 +1,7 @@
+{
+  "uuid": "qishki-kecha-windows@qishkikecha.uz",
+  "name": "Winter Night — windows",
+  "description": "Reports open window positions to Winter Night so snow can settle on windows and fall off when they are shaken.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "version": 4
+}

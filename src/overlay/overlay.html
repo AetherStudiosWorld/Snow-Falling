@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Snow</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      body {
+        user-select: none;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      #badge {
+        position: fixed;
+        top: 48px;
+        left: 50%;
+        transform: translate(-50%, -20px);
+        opacity: 0;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px 10px 18px;
+        border-radius: 999px;
+        background: rgba(12, 24, 56, 0.78);
+        border: 1px solid rgba(190, 215, 255, 0.35);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        color: #eaf2ff;
+        font-size: 14px;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      body.play #badge {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+      }
+      #badge button {
+        font: inherit;
+        color: #0c1838;
+        background: #eaf2ff;
+        border: 0;
+        border-radius: 999px;
+        padding: 6px 14px;
+        cursor: pointer;
+      }
+      #badge button:hover {
+        background: #ffffff;
+      }
+      #badge button.ghost {
+        color: #eaf2ff;
+        background: rgba(234, 242, 255, 0.12);
+        border: 1px solid rgba(234, 242, 255, 0.35);
+      }
+      #badge button.ghost:hover {
+        background: rgba(234, 242, 255, 0.25);
+      }
+      /* shown while Ctrl is held: the snow is "in your hand" */
+      #ctrlbar {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translate(-50%, -12px);
+        opacity: 0;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(12, 24, 56, 0.78);
+        border: 1px solid rgba(190, 215, 255, 0.35);
+        color: #eaf2ff;
+        font-size: 13px;
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+      }
+      body.ctrl:not(.play) #ctrlbar {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      /* Alt toolbar: seasons and Clear. Hidden until Alt is held, so it never gets in the way */
+      #toolbar {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translate(-50%, -16px) scale(0.96);
+        opacity: 0;
+        visibility: hidden;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px;
+        border-radius: 16px;
+        background: rgba(14, 20, 36, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+        font: 500 13px system-ui, "Segoe UI", sans-serif;
+        transition:
+          opacity 0.18s ease,
+          transform 0.18s ease,
+          visibility 0s linear 0.18s;
+      }
+      body.alt:not(.play) #toolbar {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
+        transition:
+          opacity 0.18s ease,
+          transform 0.18s ease;
+      }
+      #toolbar button {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border: 0;
+        border-radius: 11px;
+        background: transparent;
+        color: rgba(240, 245, 255, 0.82);
+        font: inherit;
+        cursor: pointer;
+        transition:
+          background 0.12s ease,
+          color 0.12s ease;
+      }
+      #toolbar button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      #toolbar .icon {
+        font-size: 15px;
+        line-height: 1;
+      }
+      #toolbar button[data-season].active {
+        color: #10182c;
+      }
+      #toolbar button[data-season="winter"].active {
+        background: #d6e6ff;
+      }
+      #toolbar button[data-season="spring"].active {
+        background: #ffd3e2;
+      }
+      #toolbar button[data-season="summer"].active {
+        background: #ffe48a;
+      }
+      #toolbar button[data-season="autumn"].active {
+        background: #ffbf80;
+      }
+      #toolbar .sep {
+        width: 1px;
+        height: 22px;
+        margin: 0 4px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+      #toolbar svg {
+        width: 15px;
+        height: 15px;
+      }
+      body:not(.winter) #ctrlbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="winter">
+    <canvas id="snow"></canvas>
+    <div id="badge">
+      <span>☃ Snowman mode: drag along the bottom to roll a ball, lift balls to stack them</span>
+      <button id="clear" class="ghost">🧹 Clear (C)</button>
+      <button id="exit">Done (Esc)</button>
+    </div>
+    <div id="ctrlbar">
+      <span>Ctrl + drag: roll and lift snowballs</span>
+    </div>
+    <div id="toolbar">
+      <button data-season="winter"><span class="icon">❄️</span>Winter</button>
+      <button data-season="spring"><span class="icon">🌸</span>Spring</button>
+      <button data-season="summer"><span class="icon">☀️</span>Summer</button>
+      <button data-season="autumn"><span class="icon">🍂</span>Autumn</button>
+      <span class="sep"></span>
+      <button id="toolbar-clear" title="Clear the ground">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 3 11.5 10.5" />
+          <path d="M9.5 9.5 14.5 14.5 12 21 3 12z" />
+          <path d="M6.5 15.5 9 13M8.5 18 11 15.5" />
+        </svg>
+        Clear
+      </button>
+    </div>
+    <script type="module" src="./overlay.ts"></script>
+  </body>
+</html>
