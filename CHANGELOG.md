@@ -3,7 +3,9 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-11
+
+First public release: snow that settles on the screen and on your windows, the snowman game, and spring, summer and autumn, for Fedora (GNOME) and Windows.
 
 ### Fixed
 
@@ -32,6 +34,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - MIT license, contributing guide and this changelog.
 - GitHub Actions CI (type check, tests, build), issue forms and a pull request template.
 
-## [1.0.0]
-
-- First release: snow, drifts, snow on windows, the snowman game, four seasons, Fedora (.rpm) and Windows (portable .exe) builds.
+[1.0.0]: https://github.com/Veyro-Studios-World/Snow-Falling/releases/tag/v1.0.0
