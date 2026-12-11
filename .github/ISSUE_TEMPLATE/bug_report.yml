@@ -1,0 +1,47 @@
+name: 🐛 Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug! ❄️
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Fedora (GNOME, Wayland)
+        - Fedora (GNOME, X11)
+        - Windows 11
+        - Windows 10
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: displays
+    attributes:
+      label: Displays
+      description: Number of monitors, scaling and refresh rate
+      placeholder: e.g. 2 monitors, 100% and 150%, 144 Hz
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run it?
+      options:
+        - From source (bun run snow)
+        - .rpm package
+        - Portable .exe
+        - Browser version (bun run dev)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal output
+      description: The output of `bun run snow`, if any
+      render: shell

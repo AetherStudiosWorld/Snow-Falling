@@ -8,6 +8,7 @@ Snow settles on the bottom of your screen and on top of your windows.
 Shake a window and the snow flies off. Roll snowballs and build a snowman.
 Spring, summer and autumn bring blossoms, butterflies, dandelion seeds and falling leaves.
 
+[![CI](https://github.com/Veyro-Studios-World/Snow-Falling/actions/workflows/ci.yml/badge.svg)](https://github.com/Veyro-Studios-World/Snow-Falling/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-Fedora%20%7C%20Windows-informational)
 ![Bun](https://img.shields.io/badge/runtime-Bun-f9f1e1?logo=bun&logoColor=black)

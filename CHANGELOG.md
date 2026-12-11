@@ -30,6 +30,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Unit tests for the frame pacer, the drift layer and snow on windows (`bun test`).
 - MIT license, contributing guide and this changelog.
+- GitHub Actions CI (type check, tests, build), issue forms and a pull request template.
 
 ## [1.0.0]
 
