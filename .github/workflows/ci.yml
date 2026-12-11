@@ -16,7 +16,7 @@ jobs:
       # the build bundles the code only; the Electron binary isn't needed
       ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: oven-sh/setup-bun@v2
         with:
