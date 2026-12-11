@@ -3,17 +3,17 @@
   "productName": "Winter Night",
   "version": "1.0.0",
   "description": "Snow falls on your desktop, settles on windows, and you can build a snowman",
-  "homepage": "https://github.com/Veyro-World/Snow-Falling",
+  "homepage": "https://github.com/AetherStudiosWorld/Snow-Falling",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Veyro-World/Snow-Falling.git"
+    "url": "git+https://github.com/AetherStudiosWorld/Snow-Falling.git"
   },
   "bugs": {
-    "url": "https://github.com/Veyro-World/Snow-Falling/issues"
+    "url": "https://github.com/AetherStudiosWorld/Snow-Falling/issues"
   },
   "author": {
     "name": "Veyro-Studios",
-    "url": "https://github.com/Veyro-World"
+    "url": "https://github.com/AetherStudiosWorld"
   },
   "license": "MIT",
   "type": "module",
