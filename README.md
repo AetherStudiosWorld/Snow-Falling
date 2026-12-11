@@ -274,13 +274,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to get started and [CHANGELOG.md](CHANGEL
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 [Veyro-Studios](https://github.com/AetherStudiosWorld)
+[MIT](LICENSE) © 2026 [AetherWorld](https://github.com/AetherStudiosWorld)
 
 <div align="center">
 <br>
 
 **If Winter Night made your desktop a little cozier, consider giving it a ⭐**
 
-<sub>Made with ❄️ by <a href="https://github.com/AetherStudiosWorld">Veyro-Studios</a></sub>
+<sub>Made with ❄️ by <a href="https://github.com/AetherStudiosWorld">AetherWorld</a></sub>
 
 </div>
