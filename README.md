@@ -11,9 +11,9 @@
 **Snow falls on your desktop, settles on your windows, and you can build a snowman.**<br>
 Spring, summer and autumn bring blossoms, butterflies, dandelion seeds and falling leaves.
 
-[![CI](https://github.com/Veyro-Studios-World/Snow-Falling/actions/workflows/ci.yml/badge.svg)](https://github.com/Veyro-Studios-World/Snow-Falling/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Veyro-Studios-World/Snow-Falling?color=7aa7ff&label=release)](https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Veyro-Studios-World/Snow-Falling/total?color=7aa7ff)](https://github.com/Veyro-Studios-World/Snow-Falling/releases)
+[![CI](https://github.com/Veyro-World/Snow-Falling/actions/workflows/ci.yml/badge.svg)](https://github.com/Veyro-World/Snow-Falling/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Veyro-World/Snow-Falling?color=7aa7ff&label=release)](https://github.com/Veyro-World/Snow-Falling/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Veyro-World/Snow-Falling/total?color=7aa7ff)](https://github.com/Veyro-World/Snow-Falling/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-7aa7ff.svg)](LICENSE)
 <br>
 ![Fedora](https://img.shields.io/badge/Fedora-GNOME-51a2da?logo=fedora&logoColor=white)
@@ -24,9 +24,9 @@ Spring, summer and autumn bring blossoms, butterflies, dandelion seeds and falli
 
 <br>
 
-[![Download for Fedora](https://img.shields.io/badge/Download_for_Fedora-.rpm-51a2da?style=for-the-badge&logo=fedora&logoColor=white)](https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest/download/winter-night-1.0.0.x86_64.rpm)
+[![Download for Fedora](https://img.shields.io/badge/Download_for_Fedora-.rpm-51a2da?style=for-the-badge&logo=fedora&logoColor=white)](https://github.com/Veyro-World/Snow-Falling/releases/latest/download/winter-night-1.0.0.x86_64.rpm)
 &nbsp;
-[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-.exe-0078d4?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPGcgZmlsbD0iI2ZmZiI%2BPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48cmVjdCB4PSIxMi41IiB5PSIyIiB3aWR0aD0iOS41IiBoZWlnaHQ9IjkuNSIvPjxyZWN0IHg9IjIiIHk9IjEyLjUiIHdpZHRoPSI5LjUiIGhlaWdodD0iOS41Ii8%2BPHJlY3QgeD0iMTIuNSIgeT0iMTIuNSIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48L2c%2BPC9zdmc%2B)](https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest/download/WinterNight-1.0.0-portable.exe)
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-.exe-0078d4?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPGcgZmlsbD0iI2ZmZiI%2BPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48cmVjdCB4PSIxMi41IiB5PSIyIiB3aWR0aD0iOS41IiBoZWlnaHQ9IjkuNSIvPjxyZWN0IHg9IjIiIHk9IjEyLjUiIHdpZHRoPSI5LjUiIGhlaWdodD0iOS41Ii8%2BPHJlY3QgeD0iMTIuNSIgeT0iMTIuNSIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48L2c%2BPC9zdmc%2B)](https://github.com/Veyro-World/Snow-Falling/releases/latest/download/WinterNight-1.0.0-portable.exe)
 
 [Features](#-features) •
 [Install](#-install) •
@@ -89,7 +89,7 @@ Flakes settle where they land into soft, rounded drifts that level off at a low 
 
 ## 📥 Install
 
-Grab the latest build from the **[Releases page](https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest)**.
+Grab the latest build from the **[Releases page](https://github.com/Veyro-World/Snow-Falling/releases/latest)**.
 
 | | System | How to install |
 | :-: | --- | --- |
@@ -134,7 +134,7 @@ The overlay is click-through. Everything you click goes to the windows underneat
 You need [Bun](https://bun.sh) 1.4 or newer.
 
 ```bash
-git clone https://github.com/Veyro-Studios-World/Snow-Falling.git
+git clone https://github.com/Veyro-World/Snow-Falling.git
 cd Snow-Falling
 bun install
 bun run snow
@@ -269,18 +269,18 @@ GNOME hides tray icons by default. Install the *AppIndicator and KStatusNotifier
 
 ## 🤝 Contributing
 
-Contributions are welcome! Found a bug or have an idea? [Open an issue](https://github.com/Veyro-Studios-World/Snow-Falling/issues/new/choose).
+Contributions are welcome! Found a bug or have an idea? [Open an issue](https://github.com/Veyro-World/Snow-Falling/issues/new/choose).
 See [CONTRIBUTING.md](CONTRIBUTING.md) to get started and [CHANGELOG.md](CHANGELOG.md) for what's new.
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 [Veyro-Studios](https://github.com/Veyro-Studios-World)
+[MIT](LICENSE) © 2026 [Veyro-Studios](https://github.com/Veyro-World)
 
 <div align="center">
 <br>
 
 **If Winter Night made your desktop a little cozier, consider giving it a ⭐**
 
-<sub>Made with ❄️ by <a href="https://github.com/Veyro-Studios-World">Veyro-Studios</a></sub>
+<sub>Made with ❄️ by <a href="https://github.com/Veyro-World">Veyro-Studios</a></sub>
 
 </div>
