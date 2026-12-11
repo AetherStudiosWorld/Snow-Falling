@@ -1,54 +1,135 @@
 <div align="center">
 
-# ❄️ Winter Night
+<img src=".github/assets/banner.svg" alt="Winter Night: all four seasons, falling on your desktop" width="100%">
 
-**All four seasons, falling on your desktop.**
+<br>
 
-Snow settles on the bottom of your screen and on top of your windows.
-Shake a window and the snow flies off. Roll snowballs and build a snowman.
+<img src="assets/icon.png" alt="" width="72">
+
+# Winter Night
+
+**Snow falls on your desktop, settles on your windows, and you can build a snowman.**<br>
 Spring, summer and autumn bring blossoms, butterflies, dandelion seeds and falling leaves.
 
 [![CI](https://github.com/Veyro-Studios-World/Snow-Falling/actions/workflows/ci.yml/badge.svg)](https://github.com/Veyro-Studios-World/Snow-Falling/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Platforms](https://img.shields.io/badge/platforms-Fedora%20%7C%20Windows-informational)
-![Bun](https://img.shields.io/badge/runtime-Bun-f9f1e1?logo=bun&logoColor=black)
+[![Release](https://img.shields.io/github/v/release/Veyro-Studios-World/Snow-Falling?color=7aa7ff&label=release)](https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Veyro-Studios-World/Snow-Falling/total?color=7aa7ff)](https://github.com/Veyro-Studios-World/Snow-Falling/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-7aa7ff.svg)](LICENSE)
+<br>
+![Fedora](https://img.shields.io/badge/Fedora-GNOME-51a2da?logo=fedora&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPGcgZmlsbD0iI2ZmZiI%2BPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48cmVjdCB4PSIxMi41IiB5PSIyIiB3aWR0aD0iOS41IiBoZWlnaHQ9IjkuNSIvPjxyZWN0IHg9IjIiIHk9IjEyLjUiIHdpZHRoPSI5LjUiIGhlaWdodD0iOS41Ii8%2BPHJlY3QgeD0iMTIuNSIgeT0iMTIuNSIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48L2c%2BPC9zdmc%2B)
+![Bun](https://img.shields.io/badge/Bun-1.4-f9f1e1?logo=bun&logoColor=black)
 ![Electron](https://img.shields.io/badge/Electron-45-47848f?logo=electron&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+
+<br>
+
+[![Download for Fedora](https://img.shields.io/badge/Download_for_Fedora-.rpm-51a2da?style=for-the-badge&logo=fedora&logoColor=white)](https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest/download/winter-night-1.0.0.x86_64.rpm)
+&nbsp;
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-.exe-0078d4?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPGcgZmlsbD0iI2ZmZiI%2BPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48cmVjdCB4PSIxMi41IiB5PSIyIiB3aWR0aD0iOS41IiBoZWlnaHQ9IjkuNSIvPjxyZWN0IHg9IjIiIHk9IjEyLjUiIHdpZHRoPSI5LjUiIGhlaWdodD0iOS41Ii8%2BPHJlY3QgeD0iMTIuNSIgeT0iMTIuNSIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48L2c%2BPC9zdmc%2B)](https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest/download/WinterNight-1.0.0-portable.exe)
+
+[Features](#-features) •
+[Install](#-install) •
+[Controls](#-controls) •
+[Snowman](#-building-a-snowman) •
+[Build from source](#-build-from-source) •
+[How it works](#-how-it-works) •
+[FAQ](#-troubleshooting)
 
 </div>
 
 ---
 
-## Contents
+## ✨ Features
 
-- [Features](#features)
-- [Getting started](#getting-started)
-- [Controls](#controls)
-- [Building a snowman](#building-a-snowman)
-- [Commands](#commands)
-- [Packaging](#packaging)
-- [How it works](#how-it-works)
-- [Project layout](#project-layout)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Features
+### ❄️ Real-looking snow
+Crisp six-fold crystals, fluffy clumps and distant dots with parallax depth, drifting in a noise-driven wind. Your cursor stirs the flakes.
 
-| | |
-| --- | --- |
-| ❄️ **Real-looking snow** | Crisp six-fold crystals, fluffy clumps and distant dots with parallax depth, drifting in a noise-driven wind. Your cursor stirs the flakes. |
-| 🏔️ **Snow piles up** | Flakes settle where they land into soft, rounded drifts that level off at a low bank, so your desktop always stays visible. |
-| 🪟 **Snow on windows** | Snow settles on top of other apps' windows, follows their rounded corners and moves with them. Shake a window and it flies off in clumps that break apart on the ground. Closing, minimizing or maximizing a window drops all of its snow. |
-| ☃️ **Snowman game** | Roll balls that grow from the ground snow, then stack three to build a snowman whose eyes follow your cursor. |
-| 🌸 **Four seasons** | Cherry blossoms in spring, dandelion seeds and glowing motes in summer, tumbling leaves in autumn, plus butterflies and grass that changes colour. Your choice is remembered between runs. |
-| 🧹 **One-click clear** | A gust of wind sweeps the snow, or the fallen leaves and petals, off the screen. |
-| 🪶 **Light on weak machines** | Capped at 60 fps on any refresh rate (60, 75, 144 Hz…). The snowfall thins out automatically when a computer can't keep up. |
-| 🖱️ **Never in your way** | Every click goes through to the windows underneath unless you hold Alt or Ctrl. |
+</td>
+<td width="50%" valign="top">
 
-> **Supported systems:** Fedora Linux (GNOME, Wayland or X11) and Windows 10/11.
+### 🪟 Snow on your windows
+Snow settles on top of other apps' windows, follows their rounded corners and moves with them. **Shake a window** and it flies off in clumps that break apart on the ground.
 
-## Getting started
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### ⛄ Build a snowman
+Roll balls that grow from the ground snow, stack three, and watch your snowman come alive. Its eyes follow your cursor.
+
+</td>
+<td valign="top">
+
+### 🌸 Four seasons
+🌸 cherry blossoms in spring · 🌼 dandelion seeds and glowing motes in summer · 🍂 tumbling leaves in autumn · 🦋 butterflies and grass that changes colour.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🏔️ Drifts that pile up
+Flakes settle where they land into soft, rounded drifts that level off at a low bank, so your desktop always stays visible.
+
+</td>
+<td valign="top">
+
+### 🪶 Light and out of your way
+60 fps on any refresh rate, fewer flakes on slower computers. Clicks always go through to your windows unless you hold **Alt** or **Ctrl**.
+
+</td>
+</tr>
+</table>
+
+## 📥 Install
+
+Grab the latest build from the **[Releases page](https://github.com/Veyro-Studios-World/Snow-Falling/releases/latest)**.
+
+| | System | How to install |
+| :-: | --- | --- |
+| <img src="https://cdn.simpleicons.org/fedora/51A2DA" width="28" alt="Fedora"> | **Fedora** (GNOME) | `sudo dnf install ./winter-night-1.0.0.x86_64.rpm`, then open **Winter Night** from the app menu |
+| <img src=".github/assets/windows.svg" width="26" alt="Windows"> | **Windows 10/11** | Double-click `WinterNight-1.0.0-portable.exe`. Nothing to install. |
+
+> [!TIP]
+> **Fedora: snow on windows.** GNOME on Wayland doesn't tell apps where other windows are, so a small GNOME Shell extension comes with the app. After installing, log out and back in once, then run:
+> ```bash
+> gnome-extensions enable qishki-kecha-windows@qishkikecha.uz
+> ```
+> The extension only shares window rectangles, the cursor position and which modifier keys are held, over a private socket in `$XDG_RUNTIME_DIR`.
+
+> [!NOTE]
+> **Windows: SmartScreen.** The .exe isn't code-signed yet, so Windows may warn on first launch. Click **More info → Run anyway**.
+
+## 🎮 Controls
+
+The overlay is click-through. Everything you click goes to the windows underneath, except:
+
+| | Input | What it does |
+| :-: | --- | --- |
+| ⌥ | Hold <kbd>Alt</kbd> | A toolbar appears at the top: **Winter · Spring · Summer · Autumn · Clear** |
+| ✋ | Hold <kbd>Ctrl</kbd> | Play with the snow (winter). Let go and the ball drops. |
+| ⛄ | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> | Snowman mode, until you press **Done** or <kbd>Esc</kbd> |
+| 🧹 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | A gust of wind sweeps everything away |
+| 👁️ | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd> | Hide or show the snow |
+| 🔔 | Tray icon | The same menu plus the seasons. Click it for snowman mode. |
+
+## ⛄ Building a snowman
+
+| Step | |
+| :-: | --- |
+| 1️⃣ | **Roll:** hold <kbd>Ctrl</kbd>, press on the snow at the bottom and drag left and right. The ball grows from the snow it picks up and leaves a trench. |
+| 2️⃣ | **Lift:** drag a ball upward to pick it up, then drop it on a bigger ball to stack it. |
+| 3️⃣ | **Build:** stack three balls. Coal eyes, a smile, buttons, a carrot nose and twig arms fade in. |
+| 4️⃣ | **Play:** click the snowman to make it hop. Drag it to take its head back. |
+| 5️⃣ | **Smash:** double-click a ball or a snowman to scatter it. A ball thrown hard or dropped from high up shatters into crumbs. |
+
+## 🛠 Build from source
 
 You need [Bun](https://bun.sh) 1.4 or newer.
 
@@ -59,54 +140,11 @@ bun install
 bun run snow
 ```
 
-### Fedora (GNOME)
+On Fedora, install the GNOME extension for snow on windows with `bun run snow:gnome`, log out and back in, then enable it as shown above.
 
-GNOME on Wayland doesn't tell apps where other windows are. To get snow on windows, install the small bundled GNOME Shell extension once:
-
-```bash
-bun run snow:gnome
-```
-
-Then **log out and back in** (GNOME on Wayland only loads new extensions at login) and enable it:
-
-```bash
-gnome-extensions enable qishki-kecha-windows@qishkikecha.uz
-```
-
-The extension shares only window rectangles, the cursor position and which modifier keys are held. It sends them over a socket in your private `$XDG_RUNTIME_DIR` that no other user can open. After you update the extension, log out and back in again.
-
-> The overlay runs through XWayland (`--ozone-platform=x11`) because GNOME on Wayland doesn't let regular apps keep a window always on top.
-
-### Windows
-
-Just run `bun run snow`. Window tracking works out of the box (Win32 API through a hidden PowerShell helper).
-
-## Controls
-
-The overlay is click-through: everything you click goes to the windows underneath, except in these cases.
-
-| Input | What it does |
-| --- | --- |
-| Hold **Alt** | Shows a toolbar at the top: **Winter · Spring · Summer · Autumn · Clear**. Click a button while holding Alt. |
-| Hold **Ctrl** (winter) | Lets you play with the snow (see below). Let go of Ctrl and the ball drops. |
-| **Ctrl + Alt + P** | Snowman mode: the overlay catches the mouse until you press **Done** or **Esc**. |
-| **Ctrl + Alt + C** | Clears the snow. |
-| **Ctrl + Alt + H** | Hides or shows the snow. |
-| Tray icon | Same menu plus the seasons. Clicking it toggles snowman mode. |
-
-Launching the app again while it's running toggles snowman mode.
-
-## Building a snowman
-
-1. **Roll**: hold Ctrl, press on the snow at the bottom and drag left and right. The ball grows from the snow it picks up and leaves a trench behind.
-2. **Lift**: drag a ball upward to pick it up, then drop it on a bigger ball to stack it.
-3. **Build**: stack three balls and the snowman comes alive. Coal eyes, a smile, buttons, a carrot nose and twig arms fade in.
-4. **Play**: click the snowman to make it hop.
-5. **Take apart**: drag the snowman to take its head back.
-6. **Smash**: double-click a ball or a snowman to scatter it. A ball thrown hard or dropped from high up shatters into crumbs that sink into the snow.
-7. **Clear**: the Clear button (or **C** in snowman mode) sweeps everything away.
-
-## Commands
+<details>
+<summary><b>All commands</b></summary>
+<br>
 
 | Command | What it does |
 | --- | --- |
@@ -116,46 +154,58 @@ Launching the app again while it's running toggles snowman mode.
 | `bun run snow:toggle` | Hide / show (starts the app if it isn't running) |
 | `bun run snow:stop` | Stop |
 | `bun run snow:gnome` | Install the GNOME extension (Fedora) |
-| `bun run dev` | Browser version with a night-sky backdrop at <http://localhost:3000> (keys **1–4** switch the season) |
+| `bun run dev` | Browser version at <http://localhost:3000> (keys <kbd>1</kbd>–<kbd>4</kbd> switch the season) |
 | `bun test` | Run the tests |
 | `bun run typecheck` | Type check |
 
-## Packaging
+</details>
+
+<details>
+<summary><b>Packaging</b></summary>
+<br>
 
 ```bash
 bun run dist:rpm         # release/winter-night-1.0.0.x86_64.rpm
-bun run dist:win         # release/WinterNight-1.0.0-portable.exe   (runs without installing)
-bun run dist:win-setup   # release/WinterNight-Setup-1.0.0.exe      (installer; build on Windows or with Wine)
+bun run dist:win         # release/WinterNight-1.0.0-portable.exe
+bun run dist:win-setup   # release/WinterNight-Setup-1.0.0.exe  (build on Windows or with Wine)
 ```
 
-- **.rpm**: building it needs `sudo dnf install rpm-build libxcrypt-compat`. Install the result with `sudo dnf install ./release/winter-night-1.0.0.x86_64.rpm`. It also places the GNOME extension in `/usr/share/gnome-shell/extensions`, and each user still enables it once.
-- **Portable .exe**: builds on Linux too, but without its icon (setting the icon needs Wine).
-- **Code signing**: the .exe isn't signed, so Windows SmartScreen warns on first launch (*More info → Run anyway*). Signing it requires a code-signing certificate.
+- The .rpm needs `sudo dnf install rpm-build libxcrypt-compat`. It also installs the GNOME extension system-wide.
+- The portable .exe builds on Linux too, but without its icon (setting the icon needs Wine).
 
-## How it works
+</details>
 
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+    subgraph OS["Your desktop"]
+        G["GNOME Shell extension<br/>(Fedora)"]
+        P["Win32 helper<br/>(Windows)"]
+    end
+    subgraph Main["Electron main process"]
+        WW["window-watch.ts"]
+        M["main.ts<br/>tray · shortcuts · seasons"]
+    end
+    subgraph Overlay["Overlay (one per display)"]
+        S["snow.ts<br/>flakes · wind · 60 fps"]
+        D["drift.ts<br/>ground snow"]
+        SF["surfaces.ts<br/>snow on windows"]
+        GM["game/<br/>snowman"]
+        SE["seasons/<br/>spring · summer · autumn"]
+    end
+    G -- "windows, cursor, keys" --> WW
+    P -- "windows, keys" --> WW
+    WW --> M
+    M -- "IPC" --> S
+    S --- D & SF & GM & SE
 ```
-┌──────────────────────────── Electron main process ────────────────────────────┐
-│  one transparent, click-through, always-on-top overlay per display            │
-│  tray, global shortcuts, season setting, single-instance commands             │
-│                                                                               │
-│  window-watch.ts ── Fedora: GNOME extension over a Unix socket ──┐            │
-│                 └── Windows: Win32 helper (EnumWindows + DWM) ───┤            │
-│                                window rectangles, cursor, keys   ▼            │
-└───────────────────────────────── IPC (preload bridge) ────────────────────────┘
-                                          │
-┌──────────────────────────── overlay renderer (canvas) ────────────────────────┐
-│  snow.ts        flakes, wind, adaptive quality, 60 fps frame pacer            │
-│  drift.ts       ground snow: piling, smoothing, digging, clearing             │
-│  surfaces.ts    snow on windows: occlusion, shaking, falling clumps           │
-│  game/          snowballs and snowmen                                         │
-│  seasons/       spring, summer, autumn                                        │
-└───────────────────────────────────────────────────────────────────────────────┘
-```
 
-The overlay only catches the mouse when it needs to: over the Alt toolbar, or with Ctrl held over a ball or the ground snow. The rest of the time it asks the main process to let every click through.
+Each display gets a transparent, click-through, always-on-top window with a canvas. It only catches the mouse over the Alt toolbar, or with Ctrl held over a ball or the ground snow. The rest of the time every click goes straight through.
 
-## Project layout
+<details>
+<summary><b>Project layout</b></summary>
+<br>
 
 ```
 src/
@@ -164,18 +214,10 @@ src/
   drift.ts           settled snow layer (ground and window tops)
   surfaces.ts        snow on other apps' windows, shaking and shedding
   snowflake.ts       crystal, clump and dot sprites
-  seasons/
-    index.ts         spring, summer, autumn: particles, butterflies, grass, fallen leaves
-    sprites.ts       petals, blossoms, leaves, dandelion seeds, glowing motes
-  game/
-    index.ts         snowball and snowman game: input and physics
-    draw.ts          balls, snowman, chunks
-    fragments.ts     shattered pieces that sink into the snow
-    particles.ts     puffs and sparkles
-    types.ts         types and physics constants
-    math.ts          helpers
+  seasons/           spring, summer, autumn: particles, butterflies, grass, leaves
+  game/              snowball and snowman game: physics, drawing, fragments
   overlay/           desktop overlay page (Electron renderer)
-  main.ts, index.html, style.css   browser version
+  main.ts            browser version
   *.test.ts          unit tests (bun test)
 electron/            main process, preload, window tracking
 scripts/             build, launcher, GNOME extension installer
@@ -183,10 +225,13 @@ assets/              icons and the GNOME extension
 build/               .rpm install / remove scripts
 ```
 
-## Troubleshooting
+</details>
+
+## 🩺 Troubleshooting
 
 <details>
 <summary><b>No snow on windows (Fedora)</b></summary>
+<br>
 
 Check that the extension is installed and enabled:
 
@@ -194,37 +239,48 @@ Check that the extension is installed and enabled:
 gnome-extensions info qishki-kecha-windows@qishkikecha.uz
 ```
 
-If it isn't listed, run `bun run snow:gnome`, log out and back in, then enable it. The app prints a hint in the terminal while it can't reach the extension.
+If it isn't listed, run `bun run snow:gnome` (or reinstall the .rpm), log out and back in, then enable it. The app prints a hint in the terminal while it can't reach the extension.
+
 </details>
 
 <details>
 <summary><b>The Alt toolbar or Ctrl play doesn't react (Fedora)</b></summary>
+<br>
 
 An outdated extension doesn't report the modifier keys. Run `bun run snow:gnome` again, then log out and back in.
+
 </details>
 
 <details>
 <summary><b>Global shortcuts don't work</b></summary>
+<br>
 
 Another app may already use them. The terminal says which ones couldn't be registered. Use the tray menu or `bun run snow:play` / `snow:clear` / `snow:toggle` instead.
+
 </details>
 
 <details>
 <summary><b>No tray icon on GNOME</b></summary>
+<br>
 
 GNOME hides tray icons by default. Install the *AppIndicator and KStatusNotifierItem Support* extension, or use the Alt toolbar and the shortcuts.
+
 </details>
 
-## Contributing
+## 🤝 Contributing
 
-Contributions are welcome! Found a bug or have an idea? [Open an issue](https://github.com/Veyro-Studios-World/Snow-Falling/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and guidelines, and [CHANGELOG.md](CHANGELOG.md) for what has changed.
+Contributions are welcome! Found a bug or have an idea? [Open an issue](https://github.com/Veyro-Studios-World/Snow-Falling/issues/new/choose).
+See [CONTRIBUTING.md](CONTRIBUTING.md) to get started and [CHANGELOG.md](CHANGELOG.md) for what's new.
 
-## License
+## 📄 License
 
 [MIT](LICENSE) © 2026 [Veyro-Studios](https://github.com/Veyro-Studios-World)
 
 <div align="center">
+<br>
 
-Made with ❄️ by <a href="https://github.com/Veyro-Studios-World">Veyro-Studios</a>
+**If Winter Night made your desktop a little cozier, consider giving it a ⭐**
+
+<sub>Made with ❄️ by <a href="https://github.com/Veyro-Studios-World">Veyro-Studios</a></sub>
 
 </div>

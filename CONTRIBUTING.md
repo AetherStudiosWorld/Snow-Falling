@@ -1,8 +1,8 @@
-# Contributing
+# 🤝 Contributing
 
 Thanks for helping make it snow! ❄️
 
-## Setup
+## 🚀 Setup
 
 ```bash
 bun install
@@ -12,7 +12,7 @@ bun run snow       # desktop overlay (builds first)
 
 The browser version is the quickest way to work on the snow, the seasons and the snowman game. Use the desktop overlay for anything involving windows, the toolbar or the tray.
 
-## Before you open a pull request
+## ✅ Before you open a pull request
 
 ```bash
 bun run typecheck
@@ -22,7 +22,7 @@ bun run build
 
 All three should pass.
 
-## Guidelines
+## 📐 Guidelines
 
 - **Bun, not Node tooling.** Use `bun test`, `bun build` and `Bun.$`. No webpack, vite or jest.
 - **Keep the overlay out of the way.** It must stay click-through unless the user holds Alt or Ctrl, or is in snowman mode.
@@ -31,7 +31,7 @@ All three should pass.
 - **Tests for logic.** Pure logic (drifts, surfaces, timing) gets a `*.test.ts` next to the file.
 - **Comments explain why**, not what the next line does.
 
-## Reporting bugs
+## 🐛 Reporting bugs
 
 Please include:
 
