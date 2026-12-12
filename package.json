@@ -3,17 +3,17 @@
   "productName": "Winter Night",
   "version": "1.0.0",
   "description": "Snow falls on your desktop, settles on windows, and you can build a snowman",
-  "homepage": "https://github.com/AetherStudiosWorld/Snow-Falling",
+  "homepage": "https://github.com/Khakimov-Studios/Snow-Falling",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AetherStudiosWorld/Snow-Falling.git"
+    "url": "git+https://github.com/Khakimov-Studios/Snow-Falling.git"
   },
   "bugs": {
-    "url": "https://github.com/AetherStudiosWorld/Snow-Falling/issues"
+    "url": "https://github.com/Khakimov-Studios/Snow-Falling/issues"
   },
   "author": {
-    "name": "AetherWorld",
-    "url": "https://github.com/AetherStudiosWorld"
+    "name": "Aether-Studios",
+    "url": "https://github.com/Khakimov-Studios"
   },
   "license": "MIT",
   "type": "module",

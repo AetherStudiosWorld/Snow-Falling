@@ -34,4 +34,4 @@ First public release: snow that settles on the screen and on your windows, the s
 - MIT license, contributing guide and this changelog.
 - GitHub Actions CI (type check, tests, build), issue forms and a pull request template.
 
-[1.0.0]: https://github.com/AetherStudiosWorld/Snow-Falling/releases/tag/v1.0.0
+[1.0.0]: https://github.com/Khakimov-Studios/Snow-Falling/releases/tag/v1.0.0
