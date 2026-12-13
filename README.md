@@ -24,9 +24,9 @@ Spring, summer and autumn bring blossoms, butterflies, dandelion seeds and falli
 
 <br>
 
-[![Download for Fedora](https://img.shields.io/badge/Download_for_Fedora-.rpm-51a2da?style=for-the-badge&logo=fedora&logoColor=white)](https://github.com/Khakimov-Studios/Snow-Falling/releases/latest/download/winter-night-1.0.0.x86_64.rpm)
+[![Download for Fedora](https://img.shields.io/badge/Download_for_Fedora-.rpm-51a2da?style=for-the-badge&logo=fedora&logoColor=white)](https://github.com/Khakimov-Studios/Snow-Falling/releases/latest/download/winter-night-1.1.0.x86_64.rpm)
 &nbsp;
-[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-.exe-0078d4?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPGcgZmlsbD0iI2ZmZiI%2BPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48cmVjdCB4PSIxMi41IiB5PSIyIiB3aWR0aD0iOS41IiBoZWlnaHQ9IjkuNSIvPjxyZWN0IHg9IjIiIHk9IjEyLjUiIHdpZHRoPSI5LjUiIGhlaWdodD0iOS41Ii8%2BPHJlY3QgeD0iMTIuNSIgeT0iMTIuNSIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48L2c%2BPC9zdmc%2B)](https://github.com/Khakimov-Studios/Snow-Falling/releases/latest/download/WinterNight-1.0.0-portable.exe)
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-.exe-0078d4?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPGcgZmlsbD0iI2ZmZiI%2BPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48cmVjdCB4PSIxMi41IiB5PSIyIiB3aWR0aD0iOS41IiBoZWlnaHQ9IjkuNSIvPjxyZWN0IHg9IjIiIHk9IjEyLjUiIHdpZHRoPSI5LjUiIGhlaWdodD0iOS41Ii8%2BPHJlY3QgeD0iMTIuNSIgeT0iMTIuNSIgd2lkdGg9IjkuNSIgaGVpZ2h0PSI5LjUiLz48L2c%2BPC9zdmc%2B)](https://github.com/Khakimov-Studios/Snow-Falling/releases/latest/download/WinterNight-1.1.0-portable.exe)
 
 [Features](#-features) •
 [Install](#-install) •
@@ -93,8 +93,8 @@ Grab the latest build from the **[Releases page](https://github.com/Khakimov-Stu
 
 | | System | How to install |
 | :-: | --- | --- |
-| <img src="https://cdn.simpleicons.org/fedora/51A2DA" width="28" alt="Fedora"> | **Fedora** (GNOME) | `sudo dnf install ./winter-night-1.0.0.x86_64.rpm`, then open **Winter Night** from the app menu |
-| <img src=".github/assets/windows.svg" width="26" alt="Windows"> | **Windows 10/11** | Double-click `WinterNight-1.0.0-portable.exe`. Nothing to install. |
+| <img src="https://cdn.simpleicons.org/fedora/51A2DA" width="28" alt="Fedora"> | **Fedora** (GNOME) | `sudo dnf install ./winter-night-1.1.0.x86_64.rpm`, then open **Winter Night** from the app menu |
+| <img src=".github/assets/windows.svg" width="26" alt="Windows"> | **Windows 10/11** | Double-click `WinterNight-1.1.0-portable.exe`. Nothing to install. |
 
 > [!TIP]
 > **Fedora: snow on windows.** GNOME on Wayland doesn't tell apps where other windows are, so a small GNOME Shell extension comes with the app. After installing, log out and back in once, then run:
@@ -165,9 +165,9 @@ On Fedora, install the GNOME extension for snow on windows with `bun run snow:gn
 <br>
 
 ```bash
-bun run dist:rpm         # release/winter-night-1.0.0.x86_64.rpm
-bun run dist:win         # release/WinterNight-1.0.0-portable.exe
-bun run dist:win-setup   # release/WinterNight-Setup-1.0.0.exe  (build on Windows or with Wine)
+bun run dist:rpm         # release/winter-night-1.1.0.x86_64.rpm
+bun run dist:win         # release/WinterNight-1.1.0-portable.exe
+bun run dist:win-setup   # release/WinterNight-Setup-1.1.0.exe  (build on Windows or with Wine)
 ```
 
 - The .rpm needs `sudo dnf install rpm-build libxcrypt-compat`. It also installs the GNOME extension system-wide.

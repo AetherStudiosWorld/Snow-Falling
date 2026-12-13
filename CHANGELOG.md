@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-13
 
 ### Added
 
@@ -47,4 +47,5 @@ First public release: snow that settles on the screen and on your windows, the s
 - MIT license, contributing guide and this changelog.
 - GitHub Actions CI (type check, tests, build), issue forms and a pull request template.
 
+[1.1.0]: https://github.com/Khakimov-Studios/Snow-Falling/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Khakimov-Studios/Snow-Falling/releases/tag/v1.0.0
