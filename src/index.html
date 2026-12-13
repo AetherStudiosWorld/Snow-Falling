@@ -6,14 +6,30 @@
     <title>Winter Night</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
-  <body>
-    <canvas id="sky"></canvas>
+  <body data-season="winter">
+    <div id="backdrop" aria-hidden="true"></div>
     <canvas id="snow"></canvas>
     <div class="greeting">
       <h1>Winter Night</h1>
-      <p>Press on the snow at the bottom and drag left and right to roll a snowball.<br />Lift it up and drop it on a bigger one. Stack three to build a snowman ☃<br />Keys 1–4 switch the season.</p>
+      <p class="for-winter">Press on the snow at the bottom and drag left and right to roll a snowball.<br />Lift it up and drop it on a bigger one. Stack three to build a snowman ☃</p>
+      <p class="for-others">Move the cursor to stir the air.</p>
     </div>
-    <button id="clear" class="clear-btn">🧹 Clear (C)</button>
+    <div id="controls" role="toolbar" aria-label="Weather">
+      <div class="group" role="group" aria-label="Season">
+        <button data-season="winter" title="Winter (1)"><span aria-hidden="true">❄️</span><span class="label">Winter</span></button>
+        <button data-season="spring" title="Spring (2)"><span aria-hidden="true">🌸</span><span class="label">Spring</span></button>
+        <button data-season="summer" title="Summer (3)"><span aria-hidden="true">☀️</span><span class="label">Summer</span></button>
+        <button data-season="autumn" title="Autumn (4)"><span aria-hidden="true">🍂</span><span class="label">Autumn</span></button>
+      </div>
+      <div class="group for-winter" role="group" aria-label="Snowfall (B)">
+        <button data-intensity="light">Light</button>
+        <button data-intensity="normal">Normal</button>
+        <button data-intensity="blizzard">Blizzard</button>
+      </div>
+      <div class="group">
+        <button id="clear" title="Clear (C)">Clear</button>
+      </div>
+    </div>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

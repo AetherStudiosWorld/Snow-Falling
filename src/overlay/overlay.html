@@ -161,6 +161,14 @@
       #toolbar button[data-season="autumn"].active {
         background: #ffbf80;
       }
+      #toolbar button[data-intensity].active {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+      }
+      /* snowfall strength only matters in winter */
+      body:not(.winter) #toolbar .snowfall {
+        display: none;
+      }
       #toolbar .sep {
         width: 1px;
         height: 22px;
@@ -191,6 +199,10 @@
       <button data-season="spring"><span class="icon">🌸</span>Spring</button>
       <button data-season="summer"><span class="icon">☀️</span>Summer</button>
       <button data-season="autumn"><span class="icon">🍂</span>Autumn</button>
+      <span class="sep snowfall"></span>
+      <button class="snowfall" data-intensity="light">Light</button>
+      <button class="snowfall" data-intensity="normal">Normal</button>
+      <button class="snowfall" data-intensity="blizzard">Blizzard</button>
       <span class="sep"></span>
       <button id="toolbar-clear" title="Clear the ground">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

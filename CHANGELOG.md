@@ -3,6 +3,19 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **Snowfall strength**: Light, Normal and Blizzard, from the Alt toolbar or the tray, remembered between runs. A blizzard brings more than twice the flakes and a strong wind that builds up gradually.
+- **Pause in full screen**: the snow stops on a display while a fullscreen video, game or presentation is in front there. On by default; switch it off in the tray. On Fedora, run `bun run snow:gnome` and log out and back in once, since the GNOME extension now reports fullscreen windows.
+- The browser version has a backdrop for every season, twinkling stars, shooting stars and a control bar, and remembers your choices.
+
+### Fixed
+
+- Hiding and showing the snow in quick succession no longer starts a second animation loop.
+- The overlay no longer keeps drawing when it's created while the snow is hidden (for example, when a monitor is plugged in).
+
 ## [1.0.0] - 2026-12-11
 
 First public release: snow that settles on the screen and on your windows, the snowman game, and spring, summer and autumn, for Fedora (GNOME) and Windows.

@@ -1,8 +1,8 @@
 // For Winter Night: streams the open windows' rectangles and the pointer position over
 // $XDG_RUNTIME_DIR/qishki-kecha-windows.sock as JSON lines (only when something changed, ~30 times/s):
 //   {"w": [[id, x, y, width, height, solid], ...], "p": [x, y], "c": ctrlHeld, "m": modifierMask}
-// Windows are listed topmost first. solid = 1: maximized or fullscreen — holds no snow,
-// only hides windows behind it. The pointer is needed because XWayland apps (the snow
+// Windows are listed topmost first. solid = 1: maximized, 2: fullscreen — holds no snow,
+// only hides windows behind it; the snow can pause while a fullscreen app is in front. The pointer is needed because XWayland apps (the snow
 // overlay) can't see the cursor while it's over native Wayland windows. The modifier mask
 // (Clutter: Shift 1, Ctrl 4, Alt 8) tells the app when the user wants to interact with it;
 // otherwise every click goes to the windows below.
@@ -75,7 +75,7 @@ export default class WinterNightWindows extends Extension {
                 w.located_on_workspace(workspace));
         const rects = global.display.sort_windows_by_stacking(windows).reverse().map(w => {
             const r = w.get_frame_rect();
-            const solid = w.is_fullscreen() || isMaximized(w) ? 1 : 0;
+            const solid = w.is_fullscreen() ? 2 : isMaximized(w) ? 1 : 0;
             return [w.get_stable_sequence(), r.x, r.y, r.width, r.height, solid];
         });
         const [px, py, mods] = global.get_pointer();

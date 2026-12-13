@@ -1,7 +1,7 @@
 // Runs inside the transparent desktop overlay (Electron renderer).
-import { SEASONS, type Season } from "../seasons/index.ts";
 import { startSnow } from "../snow.ts";
 import type { AppWindow } from "../surfaces.ts";
+import { isIntensity, isSeason, SEASONS, type Intensity, type Season } from "../weather.ts";
 
 interface Pointer {
   x: number;
@@ -14,6 +14,8 @@ interface SnowBridge {
   onPointer(cb: (p: Pointer | null) => void): void;
   onSeason(cb: (season: string) => void): void;
   setSeason(season: string): void;
+  onIntensity(cb: (intensity: string) => void): void;
+  setIntensity(intensity: string): void;
   onToggle(cb: (visible: boolean) => void): void;
   onPlay(cb: (play: boolean) => void): void;
   onWindows(cb: (windows: AppWindow[]) => void): void;
@@ -111,7 +113,19 @@ function showSeason(s: Season) {
 }
 showSeason("winter");
 window.snowBridge?.onSeason((s) => {
-  if ((SEASONS as string[]).includes(s)) showSeason(s as Season);
+  if (isSeason(s)) showSeason(s);
+});
+
+// ---------- Snowfall strength ----------
+function showIntensity(i: Intensity) {
+  snow.setIntensity(i);
+  for (const b of toolbar.querySelectorAll<HTMLButtonElement>("[data-intensity]")) {
+    b.classList.toggle("active", b.dataset.intensity === i);
+  }
+}
+showIntensity("normal");
+window.snowBridge?.onIntensity((i) => {
+  if (isIntensity(i)) showIntensity(i);
 });
 
 toolbar.addEventListener("pointerdown", (e) => {
@@ -119,10 +133,13 @@ toolbar.addEventListener("pointerdown", (e) => {
   const button = (e.target as HTMLElement).closest("button");
   if (!button) return;
   if (button.id === "toolbar-clear") snow.clear();
-  else if (button.dataset.season) {
+  else if (isIntensity(button.dataset.intensity)) {
+    if (window.snowBridge) window.snowBridge.setIntensity(button.dataset.intensity);
+    else showIntensity(button.dataset.intensity);
+  } else if (isSeason(button.dataset.season)) {
     // the main process tells every overlay (one per display) and remembers the choice
     if (window.snowBridge) window.snowBridge.setSeason(button.dataset.season);
-    else showSeason(button.dataset.season as Season);
+    else showSeason(button.dataset.season);
   }
 });
 document.getElementById("clear")!.addEventListener("pointerdown", (e) => {

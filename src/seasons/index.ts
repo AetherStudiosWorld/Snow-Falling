@@ -12,9 +12,8 @@ import {
   LEAF_SHAPES,
   type SeasonSprite,
 } from "./sprites.ts";
+import type { Season } from "../weather.ts";
 
-export type Season = "winter" | "spring" | "summer" | "autumn";
-export const SEASONS: Season[] = ["winter", "spring", "summer", "autumn"];
 
 type Kind = "petal" | "blossom" | "leaf" | "seed" | "mote";
 

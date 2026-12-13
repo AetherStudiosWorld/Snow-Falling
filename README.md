@@ -81,7 +81,7 @@ Flakes settle where they land into soft, rounded drifts that level off at a low 
 <td valign="top">
 
 ### 🪶 Light and out of your way
-60 fps on any refresh rate, fewer flakes on slower computers. Clicks always go through to your windows unless you hold **Alt** or **Ctrl**.
+60 fps on any refresh rate, fewer flakes on slower computers, and a pause while a fullscreen video or game is in front. Clicks always go through to your windows unless you hold **Alt** or **Ctrl**.
 
 </td>
 </tr>
@@ -112,12 +112,12 @@ The overlay is click-through. Everything you click goes to the windows underneat
 
 | | Input | What it does |
 | :-: | --- | --- |
-| ⌥ | Hold <kbd>Alt</kbd> | A toolbar appears at the top: **Winter · Spring · Summer · Autumn · Clear** |
+| ⌥ | Hold <kbd>Alt</kbd> | A toolbar appears at the top: **Winter · Spring · Summer · Autumn**, snowfall strength (**Light · Normal · Blizzard**) and **Clear** |
 | ✋ | Hold <kbd>Ctrl</kbd> | Play with the snow (winter). Let go and the ball drops. |
 | ⛄ | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> | Snowman mode, until you press **Done** or <kbd>Esc</kbd> |
 | 🧹 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> | A gust of wind sweeps everything away |
 | 👁️ | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd> | Hide or show the snow |
-| 🔔 | Tray icon | The same menu plus the seasons. Click it for snowman mode. |
+| 🔔 | Tray icon | The same menu plus **Pause in full screen**. Click it for snowman mode. |
 
 ## ⛄ Building a snowman
 
@@ -154,7 +154,7 @@ On Fedora, install the GNOME extension for snow on windows with `bun run snow:gn
 | `bun run snow:toggle` | Hide / show (starts the app if it isn't running) |
 | `bun run snow:stop` | Stop |
 | `bun run snow:gnome` | Install the GNOME extension (Fedora) |
-| `bun run dev` | Browser version at <http://localhost:3000> (keys <kbd>1</kbd>–<kbd>4</kbd> switch the season) |
+| `bun run dev` | Browser version at <http://localhost:3000> (keys <kbd>1</kbd>–<kbd>4</kbd> switch the season, <kbd>B</kbd> the snowfall) |
 | `bun test` | Run the tests |
 | `bun run typecheck` | Type check |
 
@@ -210,6 +210,7 @@ Each display gets a transparent, click-through, always-on-top window with a canv
 ```
 src/
   snow.ts            weather engine: flakes, wind, clearing, season switching
+  weather.ts         seasons and snowfall strength
   frame-pacer.ts     60 fps cap that works on any refresh rate
   drift.ts           settled snow layer (ground and window tops)
   surfaces.ts        snow on other apps' windows, shaking and shedding
@@ -217,9 +218,9 @@ src/
   seasons/           spring, summer, autumn: particles, butterflies, grass, leaves
   game/              snowball and snowman game: physics, drawing, fragments
   overlay/           desktop overlay page (Electron renderer)
-  main.ts            browser version
+  main.ts, sky.ts    browser version and its backdrop
   *.test.ts          unit tests (bun test)
-electron/            main process, preload, window tracking
+electron/            main process, preload, window tracking, settings
 scripts/             build, launcher, GNOME extension installer
 assets/              icons and the GNOME extension
 build/               .rpm install / remove scripts

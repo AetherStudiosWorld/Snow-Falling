@@ -5,9 +5,10 @@ import { createNoise2D } from "simplex-noise";
 import { createDrift, SNOW_UNIT_AREA } from "./drift.ts";
 import { createFramePacer } from "./frame-pacer.ts";
 import { createSnowmanGame } from "./game/index.ts";
-import { createSeasonFx, type Season } from "./seasons/index.ts";
+import { createSeasonFx } from "./seasons/index.ts";
 import { createClumpSprite, createDotSprite, createSnowflakeSprite, makeRng } from "./snowflake.ts";
 import { createSurfaces, type AppWindow } from "./surfaces.ts";
+import { SNOWFALL, type Intensity, type Season } from "./weather.ts";
 
 export interface SnowOptions {
   /** Snowfall density: one flake per this many px² of screen */
@@ -141,6 +142,9 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
   /** 1 = full snowfall; lowered on slow machines so the desktop never stutters */
   let quality = 1;
   let season: Season = "winter";
+  let intensity: Intensity = "normal";
+  /** Current strength; eases toward SNOWFALL[intensity] so the wind picks up and dies down gradually */
+  const snowfall = { ...SNOWFALL.normal };
   /** How many flakes should be falling; extra ones retire when they land */
   let flakeTarget = 0;
 
@@ -149,7 +153,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
    * returning winter starts gently instead of all at once.
    */
   function syncFlakeCount(arrive = false) {
-    flakeTarget = season === "winter" ? Math.round(Math.min(CONFIG.maxFlakes, (W * H) / CONFIG.areaPerFlake) * quality) : 0;
+    flakeTarget = season === "winter" ? Math.round(Math.min(CONFIG.maxFlakes, (W * H) / CONFIG.areaPerFlake) * quality * SNOWFALL[intensity].flakes) : 0;
     while (flakes.length < flakeTarget) {
       const f = makeFlake(!arrive);
       if (arrive) f.y = -f.drawSize - rand() * H;
@@ -176,6 +180,12 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
   /** Global wind: slowly changing noise */
   const gustAt = (time: number) => noise2D(time * 0.002, 0) * 0.9 + noise2D(time * 0.0007, 10) * 0.6;
 
+  function updateSnowfall(dt: number) {
+    const goal = SNOWFALL[intensity];
+    const k = Math.min(1, 0.02 * dt);
+    for (const key of ["gust", "wind", "fall", "accumulation"] as const) snowfall[key] += (goal[key] - snowfall[key]) * k;
+  }
+
   /** A landed flake starts over at the top, or retires if there are too many (or it's not winter) */
   function recycle(i: number) {
     if (flakes.length > flakeTarget) {
@@ -185,7 +195,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
   }
 
   function updateFlakes(dt: number, time: number) {
-    const gust = gustAt(time);
+    const gust = gustAt(time) * snowfall.gust + snowfall.wind;
     // once winter is over, flakes that still land melt instead of piling up out of sight
     const settles = season === "winter";
 
@@ -204,7 +214,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
       const sway = Math.sin(time * 0.03 + f.phase) * 0.35;
       let targetVx = (localWind + sway) * depth;
       // slow, light fall — real snowflakes drift down at about 1 m/s
-      const targetVy = (0.35 + f.z * 0.8) * depth;
+      const targetVy = (0.35 + f.z * 0.8) * depth * snowfall.fall;
 
       const d = Math.hypot(f.x - mouse.x, f.y - mouse.y);
       if (d < MOUSE_RADIUS) {
@@ -225,7 +235,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
       else if (f.x > W + 20) f.x -= W + 40;
 
       // landed on a window or on the ground — snow piles up right there
-      const amount = settles ? (0.25 + f.z * 0.75) * 12 * CONFIG.accumulation : 0;
+      const amount = settles ? (0.25 + f.z * 0.75) * 12 * CONFIG.accumulation * snowfall.accumulation : 0;
       if (surfaces.catchFlake(f.x, y0, f.y, amount)) {
         recycle(i);
       } else if (f.y > groundAt(f.x) - f.drawSize * 0.2) {
@@ -241,6 +251,11 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
     for (const f of flakes) {
       const s = f.drawSize;
       ctx.globalAlpha = f.alpha;
+      // round dots look the same at any angle
+      if (f.z < DOT_DEPTH) {
+        ctx.drawImage(f.sprite, f.x - s / 2, f.y - s / 2, s, s);
+        continue;
+      }
       ctx.save();
       ctx.translate(f.x, f.y);
       ctx.rotate(f.rot);
@@ -268,6 +283,12 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
     season = next;
     seasonFx.setSeason(next);
     if (wasWinter) clear(); // the snow blows away
+    syncFlakeCount(true);
+  }
+
+  function setIntensity(next: Intensity) {
+    if (next === intensity) return;
+    intensity = next;
     syncFlakeCount(true);
   }
 
@@ -361,6 +382,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
   let last = performance.now();
   let time = 0;
   let running = true;
+  let frameId = 0;
   /** Smoothed frame time (ms) and when quality last changed */
   let avgFrame = 16.7;
   let lastTune = 0;
@@ -384,8 +406,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
   }
 
   function frame(now: number) {
-    if (!running) return;
-    requestAnimationFrame(frame);
+    frameId = requestAnimationFrame(frame);
     if (!pacer.ready(now)) return;
     const elapsed = now - last;
     tuneQuality(now, elapsed);
@@ -395,6 +416,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
     time += dt;
 
     const gust = gustAt(time);
+    updateSnowfall(dt);
     updateFlakes(dt, time);
     updateSweep(dt);
     drift.update(dt, season === "winter");
@@ -418,7 +440,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
   }
 
   resize();
-  requestAnimationFrame(frame);
+  frameId = requestAnimationFrame(frame);
 
   return {
     resize,
@@ -429,6 +451,8 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
     get season() {
       return season;
     },
+    /** How hard it snows (winter only) */
+    setIntensity,
     /** Other apps' windows, in overlay coordinates, topmost first */
     setWindows: (list: AppWindow[]) => surfaces.setWindows(list),
     /** A ball is being dragged */
@@ -451,6 +475,8 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
     },
     pause() {
       running = false;
+      // a frame left in the queue would start a second loop if resume() came before it ran
+      cancelAnimationFrame(frameId);
       ctx.clearRect(0, 0, W, H);
     },
     resume() {
@@ -458,7 +484,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: Partial<SnowOptions> 
       running = true;
       last = performance.now();
       pacer.reset(last);
-      requestAnimationFrame(frame);
+      frameId = requestAnimationFrame(frame);
     },
   };
 }

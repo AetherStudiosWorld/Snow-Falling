@@ -20,6 +20,12 @@ contextBridge.exposeInMainWorld("snowBridge", {
   setSeason(season: string) {
     ipcRenderer.send("snow:set-season", season);
   },
+  onIntensity(cb: (intensity: string) => void) {
+    ipcRenderer.on("snow:intensity", (_e, i: string) => cb(i));
+  },
+  setIntensity(intensity: string) {
+    ipcRenderer.send("snow:set-intensity", intensity);
+  },
   onClear(cb: () => void) {
     ipcRenderer.on("snow:clear", () => cb());
   },

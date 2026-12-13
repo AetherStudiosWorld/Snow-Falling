@@ -13,6 +13,9 @@ import {
 } from "electron";
 import fs from "node:fs";
 import path from "node:path";
+import { INTENSITIES, isIntensity, isSeason, SEASONS, type Intensity, type Season } from "../src/weather.ts";
+import { fullscreenInFront } from "./fullscreen.ts";
+import { DEFAULT_SETTINGS, parseSettings, type Settings } from "./settings.ts";
 import { watchWindows, type ScreenWindow } from "./window-watch.ts";
 
 const IS_LINUX = process.platform === "linux";
@@ -57,34 +60,43 @@ if (!isPrimary || nothingToDo) {
   app.quit();
 }
 
-// ---------- Settings (the chosen season survives restarts) ----------
-type Season = "winter" | "spring" | "summer" | "autumn";
-const SEASONS: { id: Season; label: string }[] = [
-  { id: "winter", label: "❄  Winter" },
-  { id: "spring", label: "🌸  Spring" },
-  { id: "summer", label: "☀  Summer" },
-  { id: "autumn", label: "🍂  Autumn" },
-];
-const settingsFile = () => path.join(app.getPath("userData"), "settings.json");
+// ---------- Settings (season, snowfall and the fullscreen pause survive restarts) ----------
+const SEASON_LABELS: Record<Season, string> = {
+  winter: "❄  Winter",
+  spring: "🌸  Spring",
+  summer: "☀  Summer",
+  autumn: "🍂  Autumn",
+};
+const INTENSITY_LABELS: Record<Intensity, string> = { light: "Light", normal: "Normal", blizzard: "Blizzard" };
 
-function loadSeason(): Season {
+const settingsFile = () => path.join(app.getPath("userData"), "settings.json");
+let settings: Settings = { ...DEFAULT_SETTINGS };
+
+function loadSettings() {
   try {
-    const s = JSON.parse(fs.readFileSync(settingsFile(), "utf8")).season;
-    if (SEASONS.some((x) => x.id === s)) return s;
+    settings = parseSettings(fs.readFileSync(settingsFile(), "utf8"));
   } catch {
     // first run
   }
-  return "winter";
+}
+
+function saveSettings() {
+  try {
+    fs.writeFileSync(settingsFile(), JSON.stringify(settings));
+  } catch {
+    // not fatal: the choices just won't be remembered
+  }
 }
 
 /** Overlay per display id */
 const overlays = new Map<number, BrowserWindow>();
 /** The pointer message each overlay was last sent, so an idle cursor costs no IPC */
 const lastPointer = new WeakMap<BrowserWindow, string>();
+/** Overlays whose page has loaded, and whether each is on screen now */
+const shown = new Map<BrowserWindow, boolean>();
 let visible = true;
 let playing = false;
 let tray: Tray | null = null;
-let season: Season = "winter";
 
 /**
  * Snow covers the work area: on Windows it piles up on top of the taskbar,
@@ -121,12 +133,18 @@ function createOverlay(display: Display) {
   win.loadFile(OVERLAY_HTML);
   win.once("ready-to-show", () => {
     win.setBounds(areaOf(display));
-    if (visible) win.showInactive();
+    win.webContents.send("snow:intensity", settings.intensity);
+    win.webContents.send("snow:season", settings.season);
+    shown.set(win, false);
+    refreshShown();
+    // nothing to draw yet (hidden, or a fullscreen app is in front)
+    if (!shown.get(win)) win.webContents.send("snow:toggle", false);
     if (playing) applyPlay(win);
-    win.webContents.send("snow:season", season);
-    sendWindows(win);
   });
-  win.on("closed", () => overlays.delete(display.id));
+  win.on("closed", () => {
+    shown.delete(win);
+    overlays.delete(display.id);
+  });
   overlays.set(display.id, win);
 }
 
@@ -143,18 +161,35 @@ function syncDisplays() {
   }
 }
 
-function setVisible(v: boolean) {
-  visible = v;
-  if (!v && playing) setPlaying(false);
-  for (const win of overlays.values()) {
-    win.webContents.send("snow:toggle", v);
-    if (v) {
+/**
+ * Shows or hides each overlay: hidden by the user, or paused because a fullscreen app
+ * is in front on that display (unless snowman mode was asked for).
+ */
+function refreshShown() {
+  const displays = screen.getAllDisplays();
+  for (const [id, win] of overlays) {
+    const was = shown.get(win);
+    if (was === undefined) continue; // still loading
+    const display = displays.find((d) => d.id === id);
+    const covered =
+      settings.pauseInFullscreen && !playing && !!display && fullscreenInFront(screenWindows, display.bounds);
+    const show = visible && !covered;
+    if (show === was) continue;
+    shown.set(win, show);
+    win.webContents.send("snow:toggle", show);
+    if (show) {
       win.showInactive();
       // updates are dropped while hidden: catch up so the snow isn't left in old places
       sendWindows(win);
       lastPointer.delete(win);
     } else win.hide();
   }
+}
+
+function setVisible(v: boolean) {
+  visible = v;
+  if (!v && playing) setPlaying(false);
+  refreshShown();
   updateTray();
 }
 
@@ -172,28 +207,42 @@ function applyPlay(win: BrowserWindow) {
 }
 
 function setPlaying(v: boolean) {
-  if (v && season !== "winter") return; // there's no snow to play with
+  if (v && settings.season !== "winter") return; // there's no snow to play with
   playing = v;
-  if (v && !visible) setVisible(true);
+  if (v) visible = true;
+  refreshShown();
   for (const win of overlays.values()) applyPlay(win);
   updateTray();
 }
 
 function setSeason(s: Season) {
-  season = s;
+  settings.season = s;
   // snowman mode only makes sense in winter
   if (s !== "winter" && playing) setPlaying(false);
   for (const win of overlays.values()) win.webContents.send("snow:season", s);
   updateTray();
-  try {
-    fs.writeFileSync(settingsFile(), JSON.stringify({ season: s }));
-  } catch {
-    // not fatal: the season just won't be remembered
-  }
+  saveSettings();
 }
 
-ipcMain.on("snow:set-season", (_e, s: Season) => {
-  if (SEASONS.some((x) => x.id === s)) setSeason(s);
+function setIntensity(i: Intensity) {
+  settings.intensity = i;
+  for (const win of overlays.values()) win.webContents.send("snow:intensity", i);
+  updateTray();
+  saveSettings();
+}
+
+function setPauseInFullscreen(v: boolean) {
+  settings.pauseInFullscreen = v;
+  refreshShown();
+  updateTray();
+  saveSettings();
+}
+
+ipcMain.on("snow:set-season", (_e, s: unknown) => {
+  if (isSeason(s)) setSeason(s);
+});
+ipcMain.on("snow:set-intensity", (_e, i: unknown) => {
+  if (isIntensity(i)) setIntensity(i);
 });
 
 function clearSnow() {
@@ -221,8 +270,8 @@ function sendWindows(win: BrowserWindow) {
 
 function updateWindows(list: ScreenWindow[]) {
   screenWindows = list;
-  if (!visible) return;
-  for (const win of overlays.values()) sendWindows(win);
+  refreshShown();
+  for (const win of overlays.values()) if (shown.get(win)) sendWindows(win);
 }
 
 /** Cursor reported by the GNOME extension (XWayland only sees it over X11 windows) */
@@ -240,6 +289,7 @@ function trackPointer() {
     const p = shellPointer ?? screen.getCursorScreenPoint();
     const displays = screen.getAllDisplays();
     for (const [id, win] of overlays) {
+      if (!shown.get(win)) continue;
       const d = displays.find((dd) => dd.id === id);
       if (!d) continue;
       const a = areaOf(d);
@@ -259,11 +309,32 @@ function updateTray() {
     Menu.buildFromTemplate([
       {
         label: "Season",
-        submenu: SEASONS.map((s) => ({ label: s.label, type: "radio" as const, checked: season === s.id, click: () => setSeason(s.id) })),
+        submenu: SEASONS.map((s) => ({
+          label: SEASON_LABELS[s],
+          type: "radio" as const,
+          checked: settings.season === s,
+          click: () => setSeason(s),
+        })),
       },
-      { label: "☃  Snowman mode", type: "checkbox", checked: playing, enabled: season === "winter", click: () => setPlaying(!playing) },
+      {
+        label: "Snowfall",
+        enabled: settings.season === "winter",
+        submenu: INTENSITIES.map((i) => ({
+          label: INTENSITY_LABELS[i],
+          type: "radio" as const,
+          checked: settings.intensity === i,
+          click: () => setIntensity(i),
+        })),
+      },
+      { label: "☃  Snowman mode", type: "checkbox", checked: playing, enabled: settings.season === "winter", click: () => setPlaying(!playing) },
       { label: "🧹  Clear snow", click: clearSnow },
       { label: visible ? "Hide snow" : "Show snow", click: () => setVisible(!visible) },
+      {
+        label: "Pause in full screen",
+        type: "checkbox",
+        checked: settings.pauseInFullscreen,
+        click: () => setPauseInFullscreen(!settings.pauseInFullscreen),
+      },
       { type: "separator" },
       { label: "Quit", click: () => app.quit() },
     ]),
@@ -312,7 +383,7 @@ if (isPrimary && !nothingToDo) {
   });
 
   app.whenReady().then(() => {
-    season = loadSeason();
+    loadSettings();
     syncDisplays();
     screen.on("display-added", syncDisplays);
     screen.on("display-removed", syncDisplays);
@@ -330,7 +401,7 @@ if (isPrimary && !nothingToDo) {
       stopWatching();
       globalShortcut.unregisterAll();
     });
-    console.log(`${SEASONS.find((s) => s.id === season)!.label.split(" ")[0]}  Winter Night is running (${season}). Hold Alt for seasons and Clear. Stop with: bun run snow:stop`);
+    console.log(`${SEASON_LABELS[settings.season].split(" ")[0]}  Winter Night is running (${settings.season}). Hold Alt for seasons and Clear. Stop with: bun run snow:stop`);
   });
 
   // overlays are recreated when displays change — keep running

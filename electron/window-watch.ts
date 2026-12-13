@@ -15,8 +15,10 @@ export interface ScreenWindow {
   h: number;
   /** Maximized or fullscreen: holds no snow, only hides windows behind it */
   solid: boolean;
+  fullscreen: boolean;
 }
 
+/** [id, x, y, width, height, state]; state: 0 = normal, 1 = maximized, 2 = fullscreen */
 type Row = [number, number, number, number, number, number];
 type Listener = (windows: ScreenWindow[]) => void;
 /** Cursor position (GNOME only; null = ask Electron) and which modifier keys are held */
@@ -27,7 +29,7 @@ const MOD_CTRL = 4;
 const MOD_ALT = 8;
 
 const toWindows = (rows: Row[]): ScreenWindow[] =>
-  rows.map(([id, x, y, w, h, solid]) => ({ id, x, y, w, h, solid: solid === 1 }));
+  rows.map(([id, x, y, w, h, state]) => ({ id, x, y, w, h, solid: state > 0, fullscreen: state === 2 }));
 
 /** Splits a stream into lines */
 function lineReader(onLine: (line: string) => void) {
@@ -162,7 +164,13 @@ public static class WinterNight {
       int solid = IsZoomed(h) ? 1 : 0;
       var mi = new MONITORINFO(); mi.cbSize = Marshal.SizeOf(mi);
       if (GetMonitorInfo(MonitorFromWindow(h, 2), ref mi) &&
-          r.L <= mi.rcMonitor.L && r.T <= mi.rcMonitor.T && r.R >= mi.rcMonitor.R && r.B >= mi.rcMonitor.B) solid = 1;
+          r.L <= mi.rcMonitor.L && r.T <= mi.rcMonitor.T && r.R >= mi.rcMonitor.R && r.B >= mi.rcMonitor.B) {
+        // no title bar (WS_CAPTION): fullscreen. With one it's maximized over an auto-hidden taskbar.
+        // Click-through layers (WS_EX_TRANSPARENT), such as a graphics driver's overlay, don't count.
+        bool caption = (GetWindowLong(h, -16) & 0xC00000) == 0xC00000;
+        bool clickThrough = (GetWindowLong(h, -20) & 0x20) != 0;
+        solid = caption || clickThrough ? 1 : 2;
+      }
       if (!first) sb.Append(',');
       first = false;
       sb.Append('[').Append(h.ToInt64()).Append(',').Append(r.L).Append(',').Append(r.T).Append(',')
